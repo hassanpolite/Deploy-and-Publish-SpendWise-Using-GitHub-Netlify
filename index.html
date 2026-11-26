@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpendWise - a simple personal budget and expense tracker. Record income and expenses, set a monthly budget and see where your money goes.">
+  <title>SpendWise - Track your spending, wisely</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand"><img src="images/logo.svg" alt="" width="36" height="36"><span class="brand-text">Spend<span>Wise</span></span></a>
+      <div class="month-picker">
+        <label for="month">Month</label>
+        <input type="month" id="month">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary" aria-label="Monthly summary">
+      <div class="card stat">
+        <p class="stat-label">Income</p>
+        <p class="stat-value income" id="total-income">KSh 0</p>
+      </div>
+      <div class="card stat">
+        <p class="stat-label">Expenses</p>
+        <p class="stat-value expense" id="total-expense">KSh 0</p>
+      </div>
+      <div class="card stat">
+        <p class="stat-label">Balance</p>
+        <p class="stat-value" id="balance">KSh 0</p>
+      </div>
+    </section>
+
+    <section class="card budget" aria-labelledby="budget-title">
+      <div class="row between">
+        <h2 id="budget-title">Monthly budget</h2>
+        <form id="budget-form" class="row" novalidate>
+          <label for="budget-amount" class="sr-only">Budget amount in KSh</label>
+          <input type="number" id="budget-amount" min="0" step="1" placeholder="e.g. 30000">
+          <button type="submit" class="btn btn-secondary">Set budget</button>
+        </form>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="budget-bar"></span>
+      </div>
+      <p id="budget-text" class="muted small">No budget set for this month.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Add a transaction</h2>
+        <form id="tx-form" novalidate>
+          <div class="type-toggle" role="radiogroup" aria-label="Transaction type">
+            <label><input type="radio" name="type" value="expense" checked> Expense</label>
+            <label><input type="radio" name="type" value="income"> Income</label>
+          </div>
+          <label for="description">Description</label>
+          <input type="text" id="description" maxlength="80" placeholder="e.g. Lunch, Salary, Matatu fare">
+
+          <div class="two-cols">
+            <div>
+              <label for="amount">Amount (KSh)</label>
+              <input type="number" id="amount" min="0" step="0.01" placeholder="0">
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input type="date" id="date">
+            </div>
+          </div>
+
+          <label for="category">Category</label>
+          <select id="category"></select>
+
+          <p id="form-error" class="error" role="alert"></p>
+          <div class="row">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Add transaction</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancel-edit">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Where the money went</h2>
+        <ul id="breakdown" class="breakdown"></ul>
+        <p id="breakdown-empty" class="muted small">No expenses this month yet.</p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="row between">
+        <h2 id="list-title">Transactions</h2>
+        <div class="row">
+          <label for="filter" class="sr-only">Filter by category</label>
+          <select id="filter"><option value="all">All categories</option></select>
+          <button type="button" class="btn btn-secondary" id="export-btn">Export CSV</button>
+        </div>
+      </div>
+      <ul id="tx-list" class="tx-list" aria-live="polite"></ul>
+      <p id="list-empty" class="muted small">No transactions for this month. Add one above.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row between">
+      <span>SpendWise <span id="version">v1.0</span> - your data stays in this browser.</span>
+      <button type="button" class="link-btn" id="clear-btn">Delete all data</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
